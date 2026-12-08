@@ -58,9 +58,10 @@ chrome:
                     - name: google-chrome
                       url: "https://dl.google.com/linux/chrome/rpm/stable/x86_64"
                       gpgkey: "https://dl.google.com/linux/linux_signing_key.pub"
-        volume:
-            - name: chrome-data
-              path: "~/.chrome-debug"
+        mount:
+            chrome-data:
+                path: "~/.chrome-debug"
+                lease: exclusive
         plan:
             - run: command=BROWSER= xdg-settings set default-web-browser google-chrome.desktop || true
               run_as: "${USER}"
